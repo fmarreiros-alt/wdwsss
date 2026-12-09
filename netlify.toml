@@ -1,0 +1,12 @@
+# Deploy no Netlify: site estático (dist) + função da IA em /api/reply.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 precisa de Node 22 ou mais novo.
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
